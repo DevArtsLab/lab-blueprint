@@ -1,0 +1,23 @@
+{
+  "permissions": {
+    "allow": [
+      "mcp__linear__get_issue",
+      "mcp__linear__list_issues",
+      "mcp__linear__list_comments",
+      "mcp__linear__list_projects",
+      "mcp__linear__get_project",
+      "mcp__linear__list_documents",
+      "mcp__linear__get_document"
+    ],
+    "deny": [
+      "Exec(rm)",
+      "Exec(sudo)",
+      "Exec(git push)",
+      "Exec(git reset)",
+      "Exec(git clean)",
+      "Exec(git filter-branch)",
+      "Exec(git filter-repo)",
+      "mcp__linear__delete_comment"
+    ]
+  }
+}

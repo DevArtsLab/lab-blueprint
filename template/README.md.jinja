@@ -1,0 +1,12 @@
+# {{ slug }}
+
+{{ one_line_description }}
+
+Every child directory is an independent git repo; this repo tracks only the lab-level machinery: `scripts/`, `.devin/`, `.agents/config.json`, and `.github/`.
+
+## Conventions
+
+- Local-only files inside tracked dirs use the `*.local.*` suffix.
+- Sessions rooted here get git guards and outside-change reports via `.devin/hooks.v1.json`; sessions rooted in a child repo need that repo's own `.devin`.
+- Pushing any non-default branch opens a pull request via `.github/workflows/auto-pr.yml`.
+{% if tracker %}- Work tracking runs through {{ tracker }}.{% endif %}

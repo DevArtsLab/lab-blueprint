@@ -1,0 +1,29 @@
+# Child dirs are their own repos (or local-only dirs)
+/*/
+!.agents/
+.agents/skills/
+!.devin/
+!scripts/
+!.github/
+
+# Exclusions inside whitelisted dirs
+*.local.*
+
+# OS
+.DS_Store
+
+# Secrets anywhere in the tree
+*.env
+*.pem
+*.key
+secrets/
+
+# Build artifacts at any depth
+node_modules/
+dist/
+build/
+.venv/
+__pycache__/
+
+# IDE workspace files
+*.code-workspace

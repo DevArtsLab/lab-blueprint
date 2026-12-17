@@ -1,0 +1,16 @@
+# AGENTS.md
+
+Lab meta-repo: every child directory is an independent git repo.
+
+## Project map
+
+- `scripts/`: lab automation (tracked)
+- `.devin/`: agent permissions and session hooks (tracked)
+- `.agents/`: agent config home; `skills/` is local installs only
+- everything else: independent child repos or local-only dirs
+
+## Boundaries
+
+- Local-only files inside tracked dirs use the `*.local.*` suffix.
+- Child repos are not tracked here; catalog them in an index file.
+{% if tracker %}- Work tracking: {{ tracker }}.{% endif %}

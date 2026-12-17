@@ -1,0 +1,22 @@
+_min_copier_version: "9"
+_answers_file: .copier-answers.yml
+
+# Scaffold lives in template/; root files are this repository's own docs.
+_subdirectory: template
+
+slug:
+  type: str
+  help: Lab slug, lowercase-hyphen
+  validator: >-
+    {% if not (slug | regex_search('^[a-z][a-z0-9-]{1,38}[a-z0-9]$')) %}
+    invalid slug '{{ slug }}'
+    {% endif %}
+
+one_line_description:
+  type: str
+  default: Lab meta-repo holding independent child repos plus agent machinery.
+
+tracker:
+  type: str
+  default: ""
+  help: Work tracker name (e.g. Linear); empty omits tracker mentions.

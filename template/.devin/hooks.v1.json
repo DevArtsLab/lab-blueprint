@@ -1,0 +1,82 @@
+{
+  "SessionStart": [
+    {
+      "matcher": "",
+      "hooks": [
+        {
+          "type": "command",
+          "command": "bash \"${DEVIN_PROJECT_DIR:-$PWD}/.devin/hooks/git-activity.sh\"",
+          "timeout": 20
+        }
+      ]
+    }
+  ],
+  "UserPromptSubmit": [
+    {
+      "matcher": "",
+      "hooks": [
+        {
+          "type": "command",
+          "command": "bash \"${DEVIN_PROJECT_DIR:-$PWD}/.devin/hooks/git-activity.sh\"",
+          "timeout": 20
+        }
+      ]
+    }
+  ],
+  "PreToolUse": [
+    {
+      "matcher": "exec",
+      "hooks": [
+        {
+          "type": "command",
+          "command": "bash \"${DEVIN_PROJECT_DIR:-$PWD}/.devin/hooks/git-guard.sh\"",
+          "timeout": 5
+        },
+        {
+          "type": "command",
+          "command": "bash \"${DEVIN_PROJECT_DIR:-$PWD}/.devin/hooks/branch-guard.sh\"",
+          "timeout": 5
+        }
+      ]
+    },
+    {
+      "matcher": "^(edit|write|apply_patch|notebook_edit)$",
+      "hooks": [
+        {
+          "type": "command",
+          "command": "bash \"${DEVIN_PROJECT_DIR:-$PWD}/.devin/hooks/branch-guard.sh\"",
+          "timeout": 5
+        }
+      ]
+    }
+  ],
+  "PostToolUse": [
+    {
+      "matcher": "edit|write",
+      "hooks": [
+        {
+          "type": "command",
+          "command": "[ ! -f \"${DEVIN_PROJECT_DIR:-$PWD}/.agents/skills/impeccable/scripts/impeccable\" ] || \"${DEVIN_PROJECT_DIR:-$PWD}/.agents/skills/impeccable/scripts/impeccable\" hook",
+          "timeout": 5
+        }
+      ]
+    }
+  ],
+  "Stop": [
+    {
+      "matcher": "",
+      "hooks": [
+        {
+          "type": "command",
+          "command": "echo '{\"hookSpecificOutput\":{\"hookEventName\":\"Stop\",\"additionalContext\":\"Before declaring done: git status clean or reported, project checks run, work tracker updated.\"}}'",
+          "timeout": 5
+        },
+        {
+          "type": "command",
+          "command": "[ ! -f \"${DEVIN_PROJECT_DIR:-$PWD}/.agents/skills/impeccable/scripts/impeccable\" ] || \"${DEVIN_PROJECT_DIR:-$PWD}/.agents/skills/impeccable/scripts/impeccable\" hook",
+          "timeout": 30
+        }
+      ]
+    }
+  ]
+}

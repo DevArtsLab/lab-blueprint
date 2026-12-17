@@ -1,0 +1,27 @@
+name: Auto PR
+on:
+  push:
+
+permissions:
+  contents: read
+  pull-requests: write
+
+concurrency:
+  group: auto-pr-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  auto-pr:
+    runs-on: ubuntu-latest
+    if: github.event.deleted != true
+    steps:
+      - name: Create PR if none exists
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          [ "$GITHUB_REF_TYPE" = "branch" ] || exit 0
+          base=$(gh repo view --json defaultBranchRef -q .defaultBranchRef.name)
+          [ "$GITHUB_REF_NAME" = "$base" ] && exit 0
+          gh pr view "$GITHUB_REF_NAME" --json state -q .state 2>/dev/null | grep -qx OPEN && exit 0
+          gh pr create --fill --head "$GITHUB_REF_NAME" --base "$base"
