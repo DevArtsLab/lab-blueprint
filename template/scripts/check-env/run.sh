@@ -28,14 +28,21 @@ for d in "$root"/*/; do
   fi
 done
 
-env_root=$(python3 -c 'import json,sys
-print(json.load(open(sys.argv[1])).get("env","config/env"))' "$root/.workspace.json" 2>/dev/null || echo config/env)
-for d in "$root/$env_root/projects"/*/; do
+env_glob=$(python3 - "$root/.workspace.json" <<'PY'
+import json, sys
+m = json.load(open(sys.argv[1]))
+env = m.get("env", "env")
+if "/" in env:
+    sys.exit(f"check-env sweep: marker env '{env}' is a schema-1 path; migrate to schema 2 entity layout")
+print(f"{m.get('store', 'config')}/projects/*/{env}")
+PY
+) || exit 1
+for d in $env_glob; do
   [ -d "$d" ] || continue
-  slug=${d%/}; slug=${slug##*/}
+  slug=$(basename "$(dirname "$d")")
   if [ ! -d "$root/$slug" ]; then
     orphan=$((orphan+1))
-    echo "ORPHAN  $env_root/projects/$slug (env dir, no repo)"
+    echo "ORPHAN  ${d#"$root"/} (env dir, no repo)"
   fi
 done
 

@@ -7,6 +7,7 @@ Skeleton of a lab meta-repo: the parent folder that holds many independent child
 - `.gitignore` pattern: all top-level dirs ignored, named whitelists tracked, `*.local.*` convention for local-only files
 - `.devin/`: permission deny list plus three session hooks (git-guard, branch-guard, git-activity)
 - `.github/workflows/auto-pr.yml`: opens a PR on every non-default branch push
+- `scripts/check-env/`: sweep that runs every child repo's env gate and flags orphaned env dirs
 - `scripts/` and `AGENTS.md`: starter structure for lab automation and agent rules
 
 ## What it does not ship
